@@ -1,5 +1,25 @@
 extends Panel
 
+#This script is used in the Keywords that belong to Dialogue Trees. Each Dialogue can add those
+# keywords or remove them accordingly. The keywords have specific variables that the dialogue
+# creator can utilise, like the parent and child keyword, the current line and dialogue or whether
+# or not the child continues the conversation with options. The first keyword for each dialogue
+# is always the START keyword which will always contain a word and is able to have options or
+# continue without them. Other keywords can contain word or keys, words can continue the dialogue
+# while keys always end it. A word can have any amount of options from 0 and up. The keys inform
+# the npc of what action it should do depending on the branch the user has reached in the dialogue.
+# The following keys are currently used: End Conversation ( where the dialogue just ends ), Give
+# Item ( where the npc offers the item currently held to the user ), Take Item ( where the npc
+# attempts to take an item with a specific ID from the user's inventory, if it can't the dialogue
+# does not move on ), Not Take Item ( where the dialogue just does not move on ), Can Battle ( where
+# the npc becomes able to battle the user ) and Battle ( which begins fighting between the user and
+# the character ). Depending on whether or not the keyword is a key or a word, certain components
+# appear or disappear and at the same time the key which is currently selected also influenses
+# which inputs are visible to the user. The user can choose to add options to a word with the add
+# option button or remove them after adding them by pressing the remove button. Each time an
+# option is added, a new keyword appears under the current one and they are connected by a line.
+# Each keyword also has a specific color that it shares with its line.
+
 signal option_added(_dial: int, _text: String, _cl: Array ,_lin: int, _par: Node, _opt_num: int)
 signal option_removed(num: int, dial: int, line: int)
 signal keyword_modified(_dialogue:int, _line: int)
@@ -71,6 +91,7 @@ func _ready():
 	#modify_keyword_title(START)
 	_vbx_cont = get_child(0).get_child(0)
 	_vbx_cont.resized.connect(_apply_resize)
+	_apply_resize()
 
 func _process(_delta):
 	pass
@@ -114,6 +135,8 @@ func key_word_is_key_or_word(_ind: int) -> void:
 		key_or_word.get_child(0).hide()
 		key_or_word.get_child(1).show()
 		key_word.show()
+	elif _ind == -1 : 
+		return
 	else :
 		add_option.hide()
 		continue_conv.hide()

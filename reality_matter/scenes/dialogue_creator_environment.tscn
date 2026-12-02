@@ -4,6 +4,85 @@
 [ext_resource type="Texture2D" uid="uid://cy3tmjmoao310" path="res://assets/tiles/GridImage3.png" id="3_h717q"]
 [ext_resource type="Script" uid="uid://dwfo3k54vf2gh" path="res://scripts/dialoge_creator_camera.gd" id="3_qyayw"]
 [ext_resource type="Theme" uid="uid://cg086027rtnh0" path="res://assets/themes/game_theme.tres" id="5_nb2s6"]
+[ext_resource type="Texture2D" uid="uid://c1nfj7o2ea685" path="res://assets/sprites/uielements/Icon_11.png" id="5_ou27a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ou27a"]
+bg_color = Color(0, 0.70020604, 0.090650745, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.60549295, 0.99999994, 0.7119695, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqp4r"]
+bg_color = Color(0, 0.9876172, 0.14498901, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(5.023647e-06, 0.27759778, 0.1249438, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bn5ea"]
+bg_color = Color(1.92523e-07, 0.4442843, 0.0407703, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7593338, 0.9999997, 0.8166948, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqtjq"]
+bg_color = Color(0.92187625, 0.1915439, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5180578, 0.5193945, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i87sk"]
+bg_color = Color(1, 0.6027673, 0.5171954, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5939795, 0, 0.12869659, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g76ea"]
+bg_color = Color(0.70227164, 0.13612011, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5180578, 0.5193945, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_re0u7"]
 bg_color = Color(0, 0, 0, 1)
@@ -25,6 +104,39 @@ border_width_bottom = 2
 border_color = Color(0.8862615, 0.8862615, 0.88626134, 1)
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1afj2"]
+bg_color = Color(0, 0, 0, 1)
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.24115616, 0.24115604, 0.2411559, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ak44"]
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hlnvu"]
+bg_color = Color(0.19434926, 0.19434929, 0.19434917, 1)
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.8862615, 0.8862615, 0.88626134, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0tec"]
+bg_color = Color(0.099985994, 0.09998601, 0.099985965, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="dialogue_creator_environment" type="Control" unique_id=1503206850]
 layout_mode = 3
 anchors_preset = 15
@@ -37,6 +149,7 @@ script = ExtResource("1_72saa")
 
 [node name="dialoge_creator_camera" type="Camera2D" parent="." unique_id=1046434615]
 unique_name_in_owner = true
+zoom = Vector2(0.5, 0.5)
 limit_smoothed = true
 script = ExtResource("3_qyayw")
 
@@ -67,6 +180,13 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 0
+tooltip_text = "Use this button to create a new Dialogue Tree on the environment"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ou27a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cqp4r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bn5ea")
 text = "ADD DIALOGUE"
 
 [node name="RemoveDialogueButton" type="Button" parent="DialoguesHBOX/ModifyDialoguesButtons" unique_id=1349930119]
@@ -74,6 +194,12 @@ visible = false
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 0
+tooltip_text = "Use this Button to clear the last created Dialogue Tree on the environment"
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_xqtjq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i87sk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g76ea")
 text = "REMOVE DIALOGUE"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=636762185]
@@ -85,9 +211,46 @@ anchor_right = 1.0
 offset_left = -8.0
 offset_bottom = 8.0
 grow_horizontal = 0
+tooltip_text = "Press this button if you wan to save the progress you have made creating thie character's Dialogue Trees"
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_re0u7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_h717q")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nb2s6")
 text = "SAVE TO DICTIONARY"
+
+[node name="InfoButton" type="Button" parent="CanvasLayer" unique_id=290289806]
+custom_maximum_size = Vector2(151.525, -1)
+offset_right = 332.0
+offset_bottom = 47.0
+tooltip_text = "Press this button to show a documentation that explains how the environment works."
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_1afj2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ak44")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hlnvu")
+text = "INFO"
+icon = ExtResource("5_ou27a")
+
+[node name="InfoRichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1811191552]
+visible = false
+custom_minimum_size = Vector2(400, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 65.0
+offset_right = 200.0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_i0tec")
+text = "This environment is used to produce a Dialogue for the specific character chosen.
+The Dialogue can contain multiple Sub-Dialogues that the character will move from one another every time the user interacts with them. The characters starts from Dialogue 1 and moves on from there.
+
+You can add a Dialogue using the Add Dialogue Button and you can also remove the last Dialogue Added using the Remove Dialogue Button.
+Each Dialogue has the structure of a tree and is made up of Keywords.  A keyword represents a sentence the character will say and which can have any amount of children that the user can delve on.
+
+Each Keyword contains a title which is used to to link it to a parent one and which ends in a number that represents the depth of the Keyword. It can be a word that the character will speak or a key which represents the end of the current Sub Dialogue. A word can have multiple children options that the user will be able to choose but it can also simply connect to another Keyword and is used when we want the conversation to move on but without the user needing to decide anything.
+When creating a Sub Dialogue the first Keyword is instantiated which will always contain the phrase Starting Conversation and is always going to be a word the character will say.
+
+Every other Keyword created can be modified accordingly.
+If a Keyword is a key there are multiple ways for the Conversation to end. One of the keys is the End Conversation which simply ends the conversation and moves on the next one. Another one is the Give Item which allows the character to give the item they contain to the player and also it shows the Quest Info input which if filled with any number will complete the quest step provided to the character from the game creation environment. The next one is Take Item which shows another input to the user, the Extra Info input which is needed for the Take Item key. Take Item checks the user's inventory for an item with an ID equal the the Extra Info input. If it finds it it is taken and the conversation moves on. Otherwise the conversation stays on the same number. There is also Not Take Item which just does not move the conversation forward and is used when we want the user to have a specific item. One more key is Can Battle and it functions as an enabler for the character to be able to perfom combat with the user. When the conversation reaches that point the character can then fight and with the last key, Battle, the character will begin battling.
+
+You can press Save Dictionary in order to close the environment and modify this character's dictionary."

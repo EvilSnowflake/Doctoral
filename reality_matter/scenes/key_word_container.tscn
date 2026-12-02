@@ -72,6 +72,8 @@ theme_override_constants/separation = 66
 [node name="KeywordLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=499751576]
 custom_minimum_size = Vector2(650, 64)
 layout_mode = 2
+tooltip_text = "This is the word this Keyword belongs to."
+mouse_filter = 0
 theme_override_font_sizes/font_size = 44
 theme_override_styles/normal = SubResource("StyleBoxFlat_a4x40")
 text = "Place Holder"
@@ -82,6 +84,7 @@ text_overrun_behavior = 2
 custom_minimum_size = Vector2(129, 64)
 layout_mode = 2
 size_flags_vertical = 0
+tooltip_text = "Choose whether the Keyword will contain a Sentence the character will say or a Key that will end the Dialogue Branch."
 theme_override_colors/font_color = Color(0.0035191544, 0.0035191746, 0.0035191574, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -113,8 +116,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_colors/caret_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.65833926, 0.6583402, 0.65833956, 0.6)
 theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxFlat_pqsa4")
+placeholder_text = "Write the text that the character will say..."
 wrap_mode = 1
 tab_input_mode = false
 
@@ -132,6 +137,13 @@ theme_override_constants/separation = 1
 custom_minimum_size = Vector2(324, 64)
 layout_mode = 2
 size_flags_vertical = 4
+tooltip_text = "Here you can choose what type of key you want this Keyword to have:
+1. Ending Conversation - This will end the Dialogue Branch without any aditional actions.
+2. Give Item - This will transfer that item this character holds to the user's Inventory and then end the Coversation.
+3. Take Item - This will attempt to take an Item with a specific ID from the user in order to continue the conversation. It requires an Item ID to work.
+4. Not Take Item - This will stop the user from continuing the conversation by not taking any items from them.
+5. Can Battle - This will enable the character.
+6. Battle - This will end the conversation and initiate a battle with the user."
 theme_override_colors/font_color = Color(0.0035191544, 0.0035191746, 0.0035191574, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -166,6 +178,9 @@ alignment = 2
 
 [node name="ExtraInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/KeyOrWord/KeyVboxContainer/KeyHboxContainer/ExtraInfoHBox" unique_id=1675133181]
 layout_mode = 2
+tooltip_text = "Here you can input the ID of an Item so that the character will take it from the user
+in order for the conversation to continue"
+mouse_filter = 0
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_i0tec")
 text = "EXTRA INFO : "
@@ -182,6 +197,8 @@ alignment = 1
 visible = false
 custom_maximum_size = Vector2(-1, 64)
 layout_mode = 2
+tooltip_text = "Here you can add any number so that after speaking with the character
+the user will complete a specific quest that the character contains."
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_co48d")
 theme_override_styles/focus = SubResource("StyleBoxFlat_aev6k")
@@ -194,6 +211,9 @@ custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+tooltip_text = "Use this button to add a new Option that
+the user can select during the conversation
+in response to this keyword's word"
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ise3h")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_r4clq")
@@ -206,6 +226,8 @@ custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+tooltip_text = "Use this button to move the conversation on
+without the user needing to select an option"
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ise3h")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_r4clq")
@@ -218,6 +240,9 @@ custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+tooltip_text = "Use this button to be able to add options
+back to the user for this specific keyword
+but remove the next keyword on the conversation"
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ise3h")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_r4clq")
@@ -227,5 +252,5 @@ text = "RETURN OPTIONS"
 [node name="OptionsVBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1033044855]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 1
+theme_override_constants/separation = 66
 alignment = 2

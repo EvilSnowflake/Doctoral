@@ -1,7 +1,7 @@
 extends Camera2D
 
 
-var target_zoom: float = 1.0
+var target_zoom: float = 0.5
 const ZOOM_INCREMENT: float = 0.1
 const ZOOM_RATE: float = 8.0
 const MIN_ZOOM: float = 0.4

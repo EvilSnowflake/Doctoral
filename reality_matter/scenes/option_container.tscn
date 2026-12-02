@@ -23,6 +23,9 @@ theme_override_constants/separation = 1
 [node name="OptionLabel" type="Label" parent="." unique_id=1953009786]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+tooltip_text = "Fill this input with a sentence that user will
+be able to select in response to the character's word"
+mouse_filter = 0
 theme_override_font_sizes/font_size = 44
 theme_override_styles/normal = SubResource("StyleBoxFlat_thssj")
 text = "Option 1"
@@ -44,6 +47,7 @@ custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+tooltip_text = "Use this button to delete the option at the top."
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ise3h")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_r4clq")
