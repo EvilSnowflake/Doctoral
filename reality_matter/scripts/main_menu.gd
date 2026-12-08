@@ -129,11 +129,11 @@ func _ready():
 	var folder: String = ""
 	var file_name: String = "game_file.json"
 	var json_file: String = ""
-	if OS.has_feature("standalone"):
-		folder = OS.get_executable_path().get_base_dir()
+	if OS.has_feature("editor"):
+		folder = "res://gamefile/"
 		json_file = folder + file_name
 	else:
-		folder = "res://gamefile/"
+		folder = OS.get_executable_path().get_base_dir()
 		json_file = folder + file_name
 	if !FileAccess.file_exists(json_file):
 		print_debug("File does not exist")

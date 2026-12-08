@@ -259,15 +259,15 @@ func _on_save_button_pressed() -> void:
 				var current_word: Node = kwrds[k]
 				var curr_word_title: String = current_word.get_keyword_title()
 				if curr_word_title == "":
-					#print_debug("This keyword does not have a base word!")
-					continue
+					print_debug("This keyword does not have a base word, aborting!")
+					return
 				created_dictionary[curr_dial_key][curr_word_title] = {}
 				var is_word: bool = current_word.is_it_word()
 				#print_debug("Is this keyword a word: " + str(is_word))
 				if is_word:
 					var word_txt: String = current_word.get_word_text()
 					#print_debug(word_txt)
-					if word_txt == "": print_debug("This word is empty!"); continue
+					if word_txt == "": print_debug("A word is empty, aborting"); return
 					else:
 						word_txt = word_txt + "#" + str(j+1)
 						
@@ -284,7 +284,7 @@ func _on_save_button_pressed() -> void:
 				else:
 					var key_info: Array = current_word.get_key_information()
 					#print_debug(key_info)
-					if key_info == []: continue
+					if key_info == []: print_debug("THIS KEY HAS NO INFO, ABORTING"); return
 					var key_txt = "|".join(key_info)
 					created_dictionary[curr_dial_key][curr_word_title] = key_txt
 	print_debug(created_dictionary)
