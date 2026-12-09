@@ -284,8 +284,8 @@ func _on_save_button_pressed() -> void:
 				else:
 					var key_info: Array = current_word.get_key_information()
 					#print_debug(key_info)
-					if key_info == []: print_debug("THIS KEY HAS NO INFO, ABORTING"); return
-					var key_txt = "|".join(key_info)
+					var key_txt = ""
+					if key_info != []:  key_txt = "|".join(key_info)
 					created_dictionary[curr_dial_key][curr_word_title] = key_txt
 	print_debug(created_dictionary)
 	finish_dialogue_creation.emit(created_dictionary)
