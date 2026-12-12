@@ -6,57 +6,57 @@ extends Control
 #for the environment to start the user needs to select a character from the game creator and press
 #the create dialogue button.
 
-##This constant holds the game theme that all items should contain
+## This constant holds the game theme that all items should contain
 const GAME_THEME: Theme = preload("res://assets/themes/game_theme.tres")
-##This is the scene of a keyword container. Whenever a keyword is inserted to the dialogue tree
-##we use this scene
+## This is the scene of a keyword container. Whenever a keyword is inserted to the dialogue tree
+## we use this scene
 const KEY_WORD_CONTAINER = preload("res://scenes/key_word_container.tscn")
-##This is the scene of a Line2D which is used to link a parent and a child keyword so that the user
-##can link them
+## This is the scene of a Line2D which is used to link a parent and a child keyword so that the user
+## can link them
 const KEYWORD_CONNECTOR = preload("res://scenes/keyword_connector.tscn")
-##This is the name of the theme type variation for the keyword vbox container
+## This is the name of the theme type variation for the keyword vbox container
 const KEYWORDVBOXNAME = "KeywordVBOX"
-##This is the name of the theme type variation for the line hbox container
+## This is the name of the theme type variation for the line hbox container
 const KEYWORDLINENAME = "LineHBOX"
-##This is the title of the first keyword created in a dialogue tree
+## This is the title of the first keyword created in a dialogue tree
 const START = "STARTING_CONVERSATION"
 
-##This signal is emitted when the user finishes a dialogue tree and presses save. It should be used
-##to return to the game creator with a dictionary that will be saved later. It needs a dictionary
-##to pass on as an input
+## This signal is emitted when the user finishes a dialogue tree and presses save. It should be used
+## to return to the game creator with a dictionary that will be saved later. It needs a dictionary
+## to pass on as an input
 signal finish_dialogue_creation(finished_dictionary: Dictionary)
 
-##This array holds every line 2D that links keywords on the environment. It's used to check each
-##line so that the start and end at the correct locations
+## This array holds every line 2D that links keywords on the environment. It's used to check each
+## line so that the start and end at the correct locations
 var lines2d_array: Array[Line2D] = []
-##This array contains the Red Green and Blue numbers that the first dialogue will be given
+## This array contains the Red Green and Blue numbers that the first dialogue will be given
 var base_color_number: Array[int] = [0,0,0]
-##This number is used to increase the base color number after we create a dialogue/line/keyword
+## This number is used to increase the base color number after we create a dialogue/line/keyword
 var increment: float = 16
-##This variable should hold the button which is used to append a new dialogue on the environment
+## This variable should hold the button which is used to append a new dialogue on the environment
 var add_dialogue_button: Button
-##This variable should hold the button which us used to remove the last created dialogue on the
-##environment
+## This variable should hold the button which us used to remove the last created dialogue on the
+## environment
 var remove_dialogue_button: Button
 
-##This variable points to the Hbox container that will hold all the dialogues in the scene tree
+## This variable points to the Hbox container that will hold all the dialogues in the scene tree
 @onready var dialogues_hbox: HBoxContainer = %DialoguesHBOX
-##This variable points to the camera used to navigate the environment inside the scene tree
+## This variable points to the camera used to navigate the environment inside the scene tree
 @onready var dialoge_creator_camera: Camera2D = %dialoge_creator_camera
-##This variable points to the button which saves the progress of the user in the scene tree
+## This variable points to the button which saves the progress of the user in the scene tree
 @onready var save_button = $CanvasLayer/SaveButton
-##This variable points to the parent of the add and remove buttons on the scene tree
+## This variable points to the parent of the add and remove buttons on the scene tree
 @onready var modify_dialogues_buttons = %ModifyDialoguesButtons
-##This variable points to the text label containing information on the dialogue creator environment
-##on the scene tree
+## This variable points to the text label containing information on the dialogue creator environment
+## on the scene tree
 @onready var info_rich_text_label = $CanvasLayer/InfoRichTextLabel
 ##This variable points to the button which brings up info on the environment on the scene tree
 @onready var info_button = $CanvasLayer/InfoButton
 
 #var _test_dict: Dictionary = { "DIALOGUE_1": { "STARTING_CONVERSATION": "Hi#1", "Hi#1": { "Hello there, can you hear me?#2": { "OPTION_1": "Yes hello#2", "OPTION_2": "No I can\'t#2" } }, "Yes hello#2": "ENDING_CONVERSATION", "No I can\'t#2": "BATTLE" } }
-##This is a test dictionary used to check if the environment can read dictionaries correctly
+## This is a test dictionary used to check if the environment can read dictionaries correctly
 var _test_dict: Dictionary = { "DIALOGUE_1": { "STARTING_CONVERSATION": "Hey#1", "Hey#1": { "Is it you?#2": { "OPTION_1": "Yes!#2", "OPTION_2": "No!#2" } }, "Yes!#2": "Oh right, we know so much.#3", "No!#2": "ENDING_CONVERSATION", "Oh right, we know so much.#3": { "How have you been?#4": { "OPTION_1": "Fine.#4", "OPTION_2": "Great!#4" } }, "Fine.#4": "ENDING_CONVERSATION", "Great!#4": "Take this item!#5", "Take this item!#5": "GIVE_ITEM|QUEST_1" }, "DIALOGUE_2": { "STARTING_CONVERSATION": { "Hello#1": { "OPTION_1": "Hey#1", "OPTION_2": "Hi#1" } }, "Hey#1": "Do not talk to me!#2", "Hi#1": { "Nice to meet you#2": { "OPTION_1": "Bye#2", "OPTION_2": "Goodbye#2" } }, "Do not talk to me!#2": "ENDING_CONVERSATION", "Bye#2": "ENDING_CONVERSATION", "Goodbye#2": "ENDING_CONVERSATION" } }
-##This varaible should be given the dictionary that the user may have created before getting to this
+## This varaible should be given the dictionary that the user may have created before getting to this
 ##environment
 var _input_dict: Dictionary = {}
 
@@ -287,7 +287,7 @@ func _on_save_button_pressed() -> void:
 					var key_txt = ""
 					if key_info != []:  key_txt = "|".join(key_info)
 					created_dictionary[curr_dial_key][curr_word_title] = key_txt
-	print_debug(created_dictionary)
+	#print_debug(created_dictionary)
 	finish_dialogue_creation.emit(created_dictionary)
 	#HERE RETURN THE DICTIONARY TO THE OTHER ENVIRONMANENT
 

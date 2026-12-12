@@ -150,12 +150,18 @@ script = ExtResource("1_72saa")
 [node name="dialoge_creator_camera" type="Camera2D" parent="." unique_id=1046434615]
 unique_name_in_owner = true
 zoom = Vector2(0.5, 0.5)
+limit_left = -5000
+limit_top = -5000
+limit_right = 5000
+limit_bottom = 5000
 limit_smoothed = true
 script = ExtResource("3_qyayw")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1912100078]
 repeat_size = Vector2(65, 65)
-repeat_times = 1000
+repeat_times = 150
+limit_begin = Vector2(-10000, -10000)
+limit_end = Vector2(10000, 10000)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=447777973]
 texture = ExtResource("3_h717q")
@@ -165,16 +171,18 @@ offset = Vector2(-32, -32)
 [node name="DialoguesHBOX" type="HBoxContainer" parent="." unique_id=650237238]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 2.0
-offset_top = 1.0
-offset_right = 130.0
-offset_bottom = 65.0
+offset_left = -2013.0
+offset_top = -2014.0
+offset_right = -1885.0
+offset_bottom = -1950.0
+mouse_filter = 2
 theme = ExtResource("5_nb2s6")
 theme_override_constants/separation = 66
 
 [node name="ModifyDialoguesButtons" type="VBoxContainer" parent="DialoguesHBOX" unique_id=148641569]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
 
 [node name="AddDialogueButton" type="Button" parent="DialoguesHBOX/ModifyDialoguesButtons" unique_id=1638987700]
 custom_minimum_size = Vector2(0, 64)

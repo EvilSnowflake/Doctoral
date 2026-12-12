@@ -1,5 +1,7 @@
 extends Control
 
+const DIALOGUE_CREATOR_ENVIRONMENT = preload("res://scenes/dialogue_creator_environment.tscn")
+
 var csv_file_path: String = ""
 var png_file_path: String = ""
 var speadsheet_textbox
@@ -31,6 +33,9 @@ var stage_tilesets_premade_container: Node
 var num_of_stage_tileset_path: String
 var stage_tileset_premade_container_path: String
 
+var char_dialogue_nm: String = "DIALOGUE_CREATOR"
+var char_dialogue_button: Node
+var char_dialogue_button_path: String
 var num_of_stage_char_animation: Node
 var stage_char_animation_premade_container: Node
 var num_of_stage_char_animation_path: String
@@ -47,16 +52,7 @@ var stage_char_quest_check_premade_container_path: String
 @onready var items_dictionary = %ITEMS_DICTIONARY
 @onready var theme_dictionary = %THEME_DICTIONARY
 
-var testDict: Dictionary = {
-		"Stage": {
-			"stage_item_premade_container_path": "num_of_stage_item_path",
-			"stage_char_premade_container_path": "num_of_stage_char_path",
-			"Character" : {
-					"new_stage_char_animation_premade_container_path": "new_num_of_stage_char_animation_path"
-			},
-			"stage_tileset_premade_container_path": "num_of_stage_tileset_path"
-		}
-	}
+var testDict: Dictionary = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -85,8 +81,10 @@ func _ready():
 	num_of_stage_tileset_path = str(num_of_stage_tileset.get_path())
 	stage_tileset_premade_container_path = str(stage_tilesets_premade_container.get_path())
 	
+	char_dialogue_button = stage_chars_premade_container.find_child("CharacterDialogueCreatorButton")
 	num_of_stage_char_animation = stage_chars_premade_container.find_child("NUM_OF_STAGE_CHAR_ANIMATION")
 	stage_char_animation_premade_container = stage_chars_premade_container.find_child("StageCharAnimationTabContainer")
+	char_dialogue_button_path = str(char_dialogue_button.get_path())
 	num_of_stage_char_animation_path = str(num_of_stage_char_animation.get_path())
 	stage_char_animation_premade_container_path = str(stage_char_animation_premade_container.get_path())
 	
@@ -117,6 +115,7 @@ func _ready():
 			stage_item_premade_container_path: num_of_stage_item_path,
 			stage_char_premade_container_path: num_of_stage_char_path,
 				benchmark12 : {
+					char_dialogue_nm : char_dialogue_button_path,
 					stage_char_animation_premade_container_path : num_of_stage_char_animation_path,
 					stage_char_quest_check_premade_container_path: num_of_stage_char_quest_check_path
 				},
@@ -247,46 +246,61 @@ func check_numbered_line_edits() -> void:
 			currval = currdictionary[currkey]
 		#print_debug("Current value: " + str(currval))
 		#print_debug(currdictionary)
-		if typeof(currval) == TYPE_STRING:
+		if typeof(currval) == TYPE_STRING and typeof(currkey) == TYPE_STRING:
 			#print_debug("Current val is a string so applying!!")
 			var new_num_path: String = currval
 			var new_cont_path: String = currkey
-			#if sum_of_counter_benches.size() == sum_of_benches.size() and sum_of_counter_benches.size() > 0:	
-			#var next_num = 0
-			
-			for b in range(sum_of_benches.size()):
-				#print_debug(sum_of_benches[b]+"1" + "     " + sum_of_benches[b]+str(sum_of_counter_benches[b]))
-				if sum_of_counter_benches[b] == 1:
-					continue
-				new_num_path = new_num_path.replace(sum_of_benches[b]+"1",sum_of_benches[b]+str(sum_of_counter_benches[b]))
-				new_cont_path = new_cont_path.replace(sum_of_benches[b]+"1",sum_of_benches[b]+str(sum_of_counter_benches[b]))
-			
-			#print_debug(has_node(new_num_path))
-			#print_debug(has_node(new_cont_path))
-			var new_num_node = get_node(new_num_path)
-			var new_cont_node = get_node(new_cont_path)
-			if new_num_node == null or new_cont_node == null:
-				print_debug("A num or cont node does not exist")
-				break
-			
-			if !new_num_node.text_changed.is_connected(duplicate_form_element):
-					#print_debug("Not connected")
-					new_num_node.text_changed.connect(duplicate_form_element.bind(new_cont_node,new_cont_node.get_child(0).duplicate()))
-			
-			if sum_of_counter_benches.size() <= sum_of_benches.size() or sum_of_benches.size() == 0:
-				var numb_num_node: int = int(new_num_node.text)
-				if numb_num_node <= 0:
-					numb_num_node = 0
-				sum_of_counter_benches.append(numb_num_node)
-					
-			#var curr_next_num_array: Array[int] = []
-			
-			#print_debug("Current sum of counters for benches :" + str(sum_of_counter_benches))
-			#print_debug("CURRENT NEW NUM WILL BE CONNECTED TO NEW CONT AT THE LAST NUMBER ON THE BENCHES")
+			if new_cont_path.contains("/"):
+				for b in range(sum_of_benches.size()):
+					#print_debug(sum_of_benches[b]+"1" + "     " + sum_of_benches[b]+str(sum_of_counter_benches[b]))
+					if sum_of_counter_benches[b] == 1:
+						continue
+					new_num_path = new_num_path.replace(sum_of_benches[b]+"1",sum_of_benches[b]+str(sum_of_counter_benches[b]))
+					new_cont_path = new_cont_path.replace(sum_of_benches[b]+"1",sum_of_benches[b]+str(sum_of_counter_benches[b]))
+				
+				#print_debug(has_node(new_num_path))
+				#print_debug(has_node(new_cont_path))
+				var new_num_node = get_node(new_num_path)
+				var new_cont_node = get_node(new_cont_path)
+				if new_num_node == null or new_cont_node == null:
+					print_debug("A num or cont node does not exist")
+					break
+				
+				if !new_num_node.text_changed.is_connected(duplicate_form_element):
+						#print_debug("Not connected")
+						new_num_node.text_changed.connect(duplicate_form_element.bind(new_cont_node,new_cont_node.get_child(0).duplicate()))
+				
+				if sum_of_counter_benches.size() <= sum_of_benches.size() or sum_of_benches.size() == 0:
+					var numb_num_node: int = int(new_num_node.text)
+					if numb_num_node <= 0:
+						numb_num_node = 0
+					sum_of_counter_benches.append(numb_num_node)
+				
+				#print_debug("Current sum of counters for benches :" + str(sum_of_counter_benches))
+				#print_debug("CURRENT NEW NUM WILL BE CONNECTED TO NEW CONT AT THE LAST NUMBER ON THE BENCHES")
+				
+			else:
+				#print_debug(new_num_path)
+				print_debug(new_cont_path)
+				for b in range(sum_of_benches.size()):
+					#print_debug(sum_of_benches[b]+"1" + "     " + sum_of_benches[b]+str(sum_of_counter_benches[b]))
+					if sum_of_counter_benches[b] == 1:
+						continue
+					new_num_path = new_num_path.replace(sum_of_benches[b]+"1",sum_of_benches[b]+str(sum_of_counter_benches[b]))
+					#new_cont_path = new_cont_path.replace(sum_of_benches[b]+"1",sum_of_benches[b]+str(sum_of_counter_benches[b]))
+				var new_item_node: Node = get_node(new_num_path)
+				if new_item_node == null: print_debug("Item node does not exist!"); break
+				
+				if new_cont_path == char_dialogue_nm:
+					if !new_item_node.pressed.is_connected(_open_dialogue_creator):
+						new_item_node.pressed.connect(_open_dialogue_creator.bind({new_cont_path:new_num_path}, sum_of_counter_benches[-1]))
+				
+				sum_of_counter_benches.append(1)
+				
 			if sum_of_keys[-1].size() > 1:
-				if typeof(currdictionary[sum_of_keys[-1][1]]) != TYPE_STRING:
-					sum_of_counter_benches[-1] += 1
-					sum_of_keys[-1].pop_front()
+					if typeof(currdictionary[sum_of_keys[-1][1]]) != TYPE_STRING:
+						sum_of_counter_benches[-1] += 1
+						sum_of_keys[-1].pop_front()
 			
 		elif typeof(currval) == TYPE_DICTIONARY:
 			#print_debug("Current val is a dictionary so delving!!")
@@ -304,7 +318,6 @@ func check_numbered_line_edits() -> void:
 			if sum_of_benches.size() == sum_of_counter_benches.size():
 				sum_of_benches.pop_back()
 			sum_of_counter_benches.pop_back()
-			
 
 func check_add_remove_containers(_theme_container_node: Node) -> void:
 	var add_remove_containers: Array[Node] = _theme_container_node.find_children("AddRemoveContainer")
@@ -331,3 +344,16 @@ func modify_theme_form_elements(_add: bool, _cont: Node, _ch: Node, _add_child: 
 			_cont.get_child(-1).queue_free()
 		if _cont.get_child_count() == 0:
 			_remove_child.hide()
+
+func _open_dialogue_creator(_dialogue_data: Dictionary, _char_num: int) -> void:
+	print_debug("pressed dialogue creator button")
+	print_debug(_dialogue_data)
+	print_debug(_char_num)
+	var dal_cre: Node = DIALOGUE_CREATOR_ENVIRONMENT.instantiate()
+	get_child(0).hide()
+	add_child(dal_cre)
+	dal_cre.get_dictionary_input({})
+	var rtrn : Dictionary = await dal_cre.finish_dialogue_creation
+	print_debug(rtrn)
+	get_child(0).show()
+	dal_cre.queue_free()

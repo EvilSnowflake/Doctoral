@@ -90,6 +90,12 @@ bg_color = Color(0, 0.45321733, 0.756788, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0tec"]
 bg_color = Color(0.3854925, 0.3854925, 0.38549235, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gen3r"]
+bg_color = Color(0.5568628, 0.5568628, 0.5568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aoxt2"]
+bg_color = Color(0.288518, 0.288518, 0.28851795, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0m7qq"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -631,10 +637,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Character Dialogue: "
 
-[node name="Button" type="Button" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Stages/STAGES/StageTabContainer/Stage1/VBox/HBox/HBoxContainer/CharacterStageTabContainer/Character1/ScrollContain/Vbox/CharacterDialogue" unique_id=1406096332]
+[node name="CharacterDialogueCreatorButton" type="Button" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Stages/STAGES/StageTabContainer/Stage1/VBox/HBox/HBoxContainer/CharacterStageTabContainer/Character1/ScrollContain/Vbox/CharacterDialogue" unique_id=1406096332]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_i0tec")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gen3r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_aoxt2")
 text = "Create Dialogue"
 
 [node name="CharacterStats" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Stages/STAGES/StageTabContainer/Stage1/VBox/HBox/HBoxContainer/CharacterStageTabContainer/Character1/ScrollContain/Vbox" unique_id=1248735385]
