@@ -111,6 +111,10 @@ content_margin_bottom = 4.0
 bg_color = Color(0.056291588, 0.05629161, 0.05629155, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktdci"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
 bg_color = Color(0.16924527, 0.16924533, 0.16924518, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fvyjv"]
@@ -159,6 +163,12 @@ bg_color = Color(1.2754649e-06, 0.6369375, 0.14409217, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5b8lh"]
 bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lepuh"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jm875"]
+bg_color = Color(0.08468992, 0.08468992, 0.08468992, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvn55"]
 content_margin_left = 4.0
@@ -736,11 +746,12 @@ custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
 text = "Character Sprite Path:"
 
-[node name="EditBox" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Stages/STAGES/StageTabContainer/Stage1/VBox/HBox/HBoxContainer/CharacterStageTabContainer/Character1/ScrollContain/Vbox/CharacterSpritePath" unique_id=1792460923]
+[node name="PathInput" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Stages/STAGES/StageTabContainer/Stage1/VBox/HBox/HBoxContainer/CharacterStageTabContainer/Character1/ScrollContain/Vbox/CharacterSpritePath" unique_id=1792460923]
 custom_minimum_size = Vector2(50, 0)
 custom_maximum_size = Vector2(-1, 40)
 layout_mode = 2
 size_flags_horizontal = 3
+focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 placeholder_text = "Input the Path to the Character Sprite"
 
@@ -1117,7 +1128,11 @@ text = "Choose a Tile Set"
 
 [node name="OptionButton" type="OptionButton" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Stages/STAGES/StageTabContainer/Stage1/VBox/HBox/HBoxContainer/TileSetStageTabContainer/TileSet1/Vbox/TileOptions" unique_id=417825758]
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_5b8lh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lepuh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jm875")
 item_count = 2
 popup/item_0/text = "BASIC"
 popup/item_0/id = 3
@@ -1283,7 +1298,7 @@ custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 text = "Player Sprite Path:"
 
-[node name="PLAYER_SPRITE_PATH" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Player/PLAYER_CREATION_DICTIONARY/PlayerSpritePath" unique_id=603723517]
+[node name="PathInput" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Player/PLAYER_CREATION_DICTIONARY/PlayerSpritePath" unique_id=603723517]
 custom_minimum_size = Vector2(50, 0)
 custom_maximum_size = Vector2(-1, 40)
 layout_mode = 2
@@ -1444,6 +1459,7 @@ metadata/_tab_index = 2
 
 [node name="QUEST_DICTIONARY" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Quests" unique_id=178428876]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(1136, 0)
 custom_maximum_size = Vector2(-1, 525)
 layout_mode = 2
 
@@ -1932,7 +1948,6 @@ metadata/_tab_index = 0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels" unique_id=313720958]
 layout_mode = 2
-scroll_vertical = 100
 
 [node name="VBox" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer" unique_id=868112936]
 layout_mode = 2
@@ -2053,6 +2068,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/VboxPart" unique_id=1732532002]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -2190,16 +2206,20 @@ size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 placeholder_text = "Input the subtype's name..."
 
-[node name="StyleBox" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1" unique_id=1674788872]
+[node name="VboxPart" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1" unique_id=750609853]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="StyleBox" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart" unique_id=1674788872]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/StyleBox" unique_id=1836926639]
+[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/StyleBox" unique_id=1836926639]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 text = "Type of StyleBox:"
 
-[node name="THEME_STYLEBOX_TYPE" type="OptionButton" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/StyleBox" unique_id=1382552603]
+[node name="THEME_STYLEBOX_TYPE" type="OptionButton" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/StyleBox" unique_id=1382552603]
 layout_mode = 2
 selected = 0
 item_count = 2
@@ -2208,161 +2228,162 @@ popup/item_0/id = 0
 popup/item_1/text = "Texture"
 popup/item_1/id = 1
 
-[node name="FlatVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1" unique_id=892796415]
+[node name="FlatVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart" unique_id=892796415]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BackgroundColor" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX" unique_id=1128346803]
+[node name="BackgroundColor" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX" unique_id=1128346803]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BackgroundColor" unique_id=1092637052]
+[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BackgroundColor" unique_id=1092637052]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 text = "Pick a Background Color:"
 
-[node name="THEME_BG_COLOR" type="ColorPickerButton" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BackgroundColor" unique_id=1722225713]
+[node name="THEME_BG_COLOR" type="ColorPickerButton" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BackgroundColor" unique_id=1722225713]
 layout_mode = 2
 text = "                     "
 
-[node name="BorderColor" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX" unique_id=1580805210]
+[node name="BorderColor" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX" unique_id=1580805210]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderColor" unique_id=613883215]
+[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderColor" unique_id=613883215]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 text = "Pick a Border Color:"
 
-[node name="THEME_BORDER_COLOR" type="ColorPickerButton" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderColor" unique_id=1825735693]
+[node name="THEME_BORDER_COLOR" type="ColorPickerButton" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderColor" unique_id=1825735693]
 layout_mode = 2
 text = "                     "
 
-[node name="BorderWidth" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX" unique_id=408650532]
+[node name="BorderWidth" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX" unique_id=408650532]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=431614443]
+[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=431614443]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 text = "Set the Border Width:"
 
-[node name="Label5" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=928353625]
+[node name="Label5" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=928353625]
 layout_mode = 2
 text = "["
 
-[node name="THEME_BORDER_WIDTH_1" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=913970632]
+[node name="THEME_BORDER_WIDTH_1" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=913970632]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 text = "0"
 alignment = 1
 
-[node name="Label2" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=726150009]
+[node name="Label2" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=726150009]
 layout_mode = 2
 text = ","
 
-[node name="THEME_BORDER_WIDTH_2" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=1571468788]
+[node name="THEME_BORDER_WIDTH_2" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=1571468788]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 text = "0"
 alignment = 1
 
-[node name="Label3" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=1425411869]
+[node name="Label3" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=1425411869]
 layout_mode = 2
 text = ","
 
-[node name="THEME_BORDER_WIDTH_3" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=182750172]
+[node name="THEME_BORDER_WIDTH_3" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=182750172]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 text = "0"
 alignment = 1
 
-[node name="Label4" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=426781866]
+[node name="Label4" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=426781866]
 layout_mode = 2
 text = ","
 
-[node name="THEME_BORDER_WIDTH_4" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=1208166331]
+[node name="THEME_BORDER_WIDTH_4" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=1208166331]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 text = "0"
 alignment = 1
 
-[node name="Label6" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/FlatVBOX/BorderWidth" unique_id=1801299693]
+[node name="Label6" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/FlatVBOX/BorderWidth" unique_id=1801299693]
 layout_mode = 2
 text = "]"
 
-[node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1" unique_id=501786079]
+[node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart" unique_id=501786079]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TexturePath" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX" unique_id=1646008927]
+[node name="TexturePath" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX" unique_id=1646008927]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/TexturePath" unique_id=2040396538]
+[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/TexturePath" unique_id=2040396538]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 text = "Set the Texture Path:"
 
-[node name="THEME_TEXTURE_PATH" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/TexturePath" unique_id=253777703]
+[node name="THEME_TEXTURE_PATH" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/TexturePath" unique_id=253777703]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 placeholder_text = "Input the Path to the Texture that will appear on the Stylebox"
 
-[node name="MarginWidth" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX" unique_id=1991687352]
+[node name="MarginWidth" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX" unique_id=1991687352]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=328493720]
+[node name="Label" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=328493720]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 text = "Set the Texture Margin:"
 
-[node name="Label5" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=857184284]
+[node name="Label5" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=857184284]
 layout_mode = 2
 text = "["
 
-[node name="THEME_TEXTURE_MARGIN_1" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=1501684703]
+[node name="THEME_TEXTURE_MARGIN_1" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=1501684703]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 text = "0"
 alignment = 1
 
-[node name="Label2" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=1703733881]
+[node name="Label2" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=1703733881]
 layout_mode = 2
 text = ","
 
-[node name="THEME_TEXTURE_MARGIN_2" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=667659063]
+[node name="THEME_TEXTURE_MARGIN_2" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=667659063]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 text = "0"
 alignment = 1
 
-[node name="Label3" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=234627916]
+[node name="Label3" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=234627916]
 layout_mode = 2
 text = ","
 
-[node name="THEME_TEXTURE_MARGIN_3" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=1856740019]
+[node name="THEME_TEXTURE_MARGIN_3" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=1856740019]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 text = "0"
 alignment = 1
 
-[node name="Label4" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=1199097912]
+[node name="Label4" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=1199097912]
 layout_mode = 2
 text = ","
 
-[node name="THEME_TEXTURE_MARGIN_4" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=2046274238]
+[node name="THEME_TEXTURE_MARGIN_4" type="LineEdit" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=2046274238]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_dldrw")
 text = "0"
 alignment = 1
 
-[node name="Label6" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TextureVBOX/MarginWidth" unique_id=926700814]
+[node name="Label6" type="Label" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Panels/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/VboxPart/TextureVBOX/MarginWidth" unique_id=926700814]
 layout_mode = 2
 text = "]"
 
@@ -2540,6 +2561,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Buttons/ScrollContainer/VBox/TabContainerPart/Normal/VboxPart" unique_id=668757233]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -2745,6 +2767,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Buttons/ScrollContainer/VBox/TabContainerPart/Pressed/VboxPart" unique_id=288429036]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -2950,6 +2973,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Buttons/ScrollContainer/VBox/TabContainerPart/Hover/VboxPart" unique_id=895342472]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -3222,6 +3246,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Buttons/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TabContainerPart/Normal/VboxPart" unique_id=1733670128]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -3427,6 +3452,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Buttons/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TabContainerPart/Pressed/VboxPart" unique_id=802259100]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -3632,6 +3658,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Buttons/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TabContainerPart/Hover/VboxPart" unique_id=2116421724]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -3878,6 +3905,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/ProgressBar/ScrollContainer/VBox/TabContainerPart/Fill/VboxPart" unique_id=936992127]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -4067,6 +4095,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/ProgressBar/ScrollContainer/VBox/TabContainerPart/Background/VboxPart" unique_id=1477398580]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -4338,6 +4367,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/ProgressBar/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TabContainerPart/Fill/VboxPart" unique_id=265896285]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -4527,6 +4557,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/ProgressBar/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TabContainerPart/Background/VboxPart" unique_id=760290968]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -4812,6 +4843,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Label/ScrollContainer/VBox/TabContainerPart/Normal/VboxPart" unique_id=1680927433]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
@@ -5122,6 +5154,7 @@ layout_mode = 2
 text = "]"
 
 [node name="TextureVBOX" type="VBoxContainer" parent="CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Theme/THEME_DICTIONARY/TabContainer/Label/ScrollContainer/VBox/DuplicationContainer/Subtype1/VboxSubPart1/TabContainerPart/Normal/VboxPart" unique_id=1563909040]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
