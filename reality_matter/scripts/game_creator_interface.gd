@@ -53,8 +53,15 @@ var stage_char_quest_check_premade_container_path: String
 @onready var quest_dictionary = %QUEST_DICTIONARY
 @onready var items_dictionary = %ITEMS_DICTIONARY
 @onready var theme_dictionary = %THEME_DICTIONARY
+@onready var save_values_button = %SaveValuesButton
+@onready var error_panel: Panel = $CanvasLayer/Panel/MarginContainer/ErrorPanel
+@onready var error_label: Label = $CanvasLayer/Panel/MarginContainer/ErrorPanel/MarginContainer/ErrorLabel
+@onready var error_animation_player: AnimationPlayer = $CanvasLayer/Panel/MarginContainer/ErrorPanel/MarginContainer/ErrorAnimationPlayer
+
 
 var testDict: Dictionary = {}
+
+var _tilesize: String = "TILESIZE"
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -138,7 +145,9 @@ func _ready():
 	}
 	check_numbered_line_edits()
 	check_add_remove_containers(theme_dictionary)
+	save_values_button.pressed.connect(_take_components_to_dictionary)
 	#$CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Stages/STAGES/StageTabContainer/Stage1/VBox/HBox/HBoxContainer/CharacterStageTabContainer/Character1/ScrollContain/Vbox/CharacterSpritePath/EditBox.gui_input.connect(on_file_path_edit_box_interacted.bind($CanvasLayer/Panel/MarginContainer/VBoxContainer/TabContainer/Stages/STAGES/StageTabContainer/Stage1/VBox/HBox/HBoxContainer/CharacterStageTabContainer/Character1/ScrollContain/Vbox/CharacterSpritePath/EditBox))
+	error_panel.modulate.a = 0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -414,3 +423,18 @@ func _open_dialogue_creator(_dialogue_data: Dictionary, _char_num: int) -> void:
 	print_debug(rtrn)
 	get_child(0).show()
 	dal_cre.queue_free()
+
+func _show_error_message(_text: String) -> void:
+	error_label.text = _text
+	error_animation_player.play("ShowMessage")
+
+func _take_components_to_dictionary() -> void:
+	var try_tl = find_child(_tilesize)
+	var tlsize: Array[int] = []
+	if try_tl != null: 
+		var tl1: int = int(try_tl.get_child(1).text)
+		var tl2: int = int(try_tl.get_child(3).text)
+		tlsize.append(tl1)
+		tlsize.append(tl2)
+	if tlsize != [] : print_debug(tlsize); _show_error_message(str(tlsize))
+	
